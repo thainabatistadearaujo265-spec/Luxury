@@ -1,0 +1,7 @@
+{
+  "name": "Luxury Prime Store",
+  "description": "A modern and sophisticated luxury e-commerce platform featuring high-end products, automated dropshipping, and a premium shopping experience.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
