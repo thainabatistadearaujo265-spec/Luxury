@@ -1,161 +1,134 @@
 import { Product } from './types';
 
-const CATEGORY_IMAGES: Record<string, string[]> = {
-  'Relógios de luxo': [
-    'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1508685096489-7aac296839c8?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=800'
-  ],
-  'Bolsas premium': [
-    'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1566150905458-1bf1fd113961?auto=format&fit=crop&q=80&w=800'
-  ],
-  'Perfumes importados': [
-    'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1512568433527-44091f42303d?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1557170334-a9632e77c6e4?auto=format&fit=crop&q=80&w=800'
-  ],
-  'Óculos de luxo': [
-    'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1511499767390-903390e6fbc4?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&q=80&w=800'
-  ],
-  'Joias e acessórios': [
-    'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&q=80&w=800'
-  ],
-  'Tecnologia premium': [
-    'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&q=80&w=800'
-  ]
-};
-
-const PRODUCT_NAMES: Record<string, string[]> = {
-  'Relógios de luxo': ['Patek Philippe Nautilus', 'Audemars Piguet Royal Oak', 'Vacheron Constantin Overseas', 'Omega Speedmaster', 'Hublot Big Bang'],
-  'Bolsas premium': ['Louis Vuitton Neverfull', 'Prada Galleria', 'Dior Lady Dior', 'Fendi Peekaboo', 'Saint Laurent LouLou'],
-  'Perfumes importados': ['Creed Aventus', 'Tom Ford Lost Cherry', 'Maison Francis Kurkdjian Baccarat Rouge 540', 'Dior Sauvage Elixir', 'Yves Saint Laurent Libre'],
-  'Óculos de luxo': ['Ray-Ban Wayfarer Gold', 'Persol 714 Series', 'Tom Ford FT0248', 'Prada PR 01VS', 'Oliver Peoples Gregory Peck'],
-  'Joias e acessórios': ['Tiffany T Smile Pendant', 'Bulgari B.zero1 Ring', 'Van Cleef & Arpels Alhambra', 'Chopard Happy Hearts', 'Graff Diamond Earrings'],
-  'Tecnologia premium': ['Bang & Olufsen Beoplay H95', 'Devialet Phantom I', 'Master & Dynamic MW75', 'Apple Watch Hermès', 'Caviar iPhone 15 Pro Gold']
-};
-
 export const MOCK_PRODUCTS: Product[] = [
   {
     id: '1',
     name: 'Rolex Cosmograph Daytona',
-    description: 'O cronógrafo de luxo definitivo, com caixa em Oystersteel e luneta Cerachrom preta.',
+    description: 'O cronógrafo de luxo definitivo, projetado para atender às demandas de pilotos profissionais. Possui caixa em Oystersteel de 40mm, luneta Cerachrom preta com escala taquimétrica e mostrador branco com contadores contrastantes. Equipado com o calibre 4130, um movimento mecânico de cronógrafo de corda automática inteiramente desenvolvido e manufaturado pela Rolex.',
     price: 35000,
     originalPrice: 42000,
     discount: 16,
     category: 'Relógios de luxo',
     image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=800',
     rating: 5,
-    stock: 5,
+    stock: 2,
     featured: true
   },
   {
     id: '2',
-    name: 'Hermès Birkin 30',
-    description: 'O auge das bolsas de luxo, confeccionada em couro Togo requintado em um tom dourado atemporal.',
+    name: 'Hermès Birkin 30 Gold Togo',
+    description: 'A bolsa mais desejada do mundo, a Birkin 30 em couro Togo na cor Gold é um ícone de status e sofisticação. Confeccionada à mão por artesãos franceses, apresenta ferragens em paládio, costura impecável e o clássico fecho de encaixe. O couro Togo é conhecido por sua durabilidade e textura granulada que mantém a forma da bolsa perfeitamente ao longo dos anos.',
     price: 28000,
     originalPrice: 30000,
     discount: 6,
     category: 'Bolsas premium',
     image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=800',
     rating: 5,
-    stock: 2,
+    stock: 1,
     featured: true
   },
   {
     id: '3',
-    name: 'Chanel No. 5 Parfum',
-    description: 'A fragrância mais icônica do mundo, um buquê floral que resume feminilidade e elegância.',
-    price: 450,
-    originalPrice: 550,
-    discount: 18,
+    name: 'Chanel No. 5 Grand Extrait',
+    description: 'A essência da feminilidade em um frasco de cristal lapidado. O Chanel No. 5 é uma fragrância abstrata, um buquê floral aldeídico que revolucionou a perfumaria. Com notas de Ylang-Ylang, Rosa de Maio e Jasmim de Grasse, este extrato de perfume oferece a expressão mais pura e preciosa da fragrância icônica criada por Gabrielle Chanel.',
+    price: 2100,
+    originalPrice: 2500,
+    discount: 16,
     category: 'Perfumes importados',
     image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=800',
-    rating: 4.8,
-    stock: 50,
+    rating: 4.9,
+    stock: 5,
     featured: true
   },
   {
     id: '4',
-    name: 'Cartier Love Bracelet',
-    description: 'Um símbolo do amor eterno, confeccionado em ouro amarelo 18K com motivos de parafusos exclusivos.',
+    name: 'Cartier Love Bracelet 18K',
+    description: 'Um ícone do design de joias, o bracelete Love da Cartier em ouro amarelo 18K simboliza o compromisso eterno. Criado em Nova York em 1969, seu design minimalista com parafusos gráficos é uma peça unissex atemporal. O bracelete é fechado com uma chave de fenda específica, selando o amor de quem o usa.',
     price: 7500,
     originalPrice: 8200,
     discount: 8,
     category: 'Joias e acessórios',
     image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800',
     rating: 5,
-    stock: 10,
+    stock: 3,
     featured: true
   },
   {
     id: '5',
-    name: 'Gucci Aviator Sunglasses',
-    description: 'Estilo aviador clássico com um toque moderno, apresentando armações douradas e lentes degradê.',
-    price: 650,
-    originalPrice: 850,
-    discount: 23,
-    category: 'Óculos de luxo',
-    image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=800',
-    rating: 4.5,
-    stock: 25,
-    featured: false
-  },
-  {
-    id: '6',
-    name: 'Leica M11 Camera',
-    description: 'A lendária câmera rangefinder, reinventada para a era digital com um sensor de 60MP.',
+    name: 'Leica M11 Silver Chrome',
+    description: 'A excelência fotográfica alemã. A Leica M11 combina a experiência clássica do telêmetro com tecnologia de sensor moderna. Possui um sensor CMOS BSI de 60MP com tecnologia de tripla resolução, processador Maestro III e memória interna de 64GB. Uma ferramenta de precisão para fotógrafos que buscam a máxima qualidade de imagem e design icônico.',
     price: 8995,
     originalPrice: 9500,
     discount: 5,
     category: 'Tecnologia premium',
     image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=800',
     rating: 5,
-    stock: 3,
+    stock: 2,
     featured: true
+  },
+  {
+    id: '6',
+    name: 'Patek Philippe Nautilus 5711',
+    description: 'O relógio esportivo de luxo mais cobiçado do planeta. Com seu design inspirado nas escotilhas de navios, o Nautilus 5711 apresenta uma caixa em aço inoxidável com acabamento acetinado e polido, mostrador azul degrade com relevo horizontal e movimento automático calibre 26-330 S C. Uma peça de colecionador extremamente rara.',
+    price: 120000,
+    originalPrice: 135000,
+    discount: 11,
+    category: 'Relógios de luxo',
+    image: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=800',
+    rating: 5,
+    stock: 1,
+    featured: false
+  },
+  {
+    id: '7',
+    name: 'Louis Vuitton Keepall 55 Bandoulière',
+    description: 'O companheiro de viagem ideal desde 1930. A Keepall 55 em canvas Monogram clássico é leve, flexível e sempre pronta para a partida. Possui acabamentos em couro Vachetta natural, ferragens douradas e alça de ombro removível. Espaçosa o suficiente para uma viagem de fim de semana, mantendo a elegância inconfundível da LV.',
+    price: 2600,
+    originalPrice: 2850,
+    discount: 8,
+    category: 'Bolsas premium',
+    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=800',
+    rating: 4.8,
+    stock: 4,
+    featured: false
+  },
+  {
+    id: '8',
+    name: 'Tom Ford Lost Cherry Eau de Parfum',
+    description: 'Uma jornada encorpada pelo que antes era proibido; um aroma contrastante que revela uma tentação sedutora de brilho lúdico e doce por fora e carne suculenta por dentro. Lost Cherry combina cereja negra, licor de cereja e amêndoas amargas, evoluindo para um coração de rosa turca e jasmim sambac, finalizando com fava tonka e sândalo.',
+    price: 390,
+    originalPrice: 450,
+    discount: 13,
+    category: 'Perfumes importados',
+    image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=800',
+    rating: 4.7,
+    stock: 12,
+    featured: false
+  },
+  {
+    id: '9',
+    name: 'Bang & Olufsen Beoplay H95',
+    description: 'Fones de ouvido over-ear de edição limitada para celebrar 95 anos de inovação sonora. Oferecem cancelamento de ruído adaptativo excepcional, drivers de titânio personalizados e até 38 horas de reprodução contínua. Construídos com materiais luxuosos como couro de cordeiro, alumínio escovado e estojo de transporte rígido.',
+    price: 900,
+    originalPrice: 1100,
+    discount: 18,
+    category: 'Tecnologia premium',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800',
+    rating: 4.9,
+    stock: 8,
+    featured: false
+  },
+  {
+    id: '10',
+    name: 'Tiffany T Smile Pendant Gold',
+    description: 'Elegante e moderno, este pingente apresenta o icônico motivo gráfico da coleção Tiffany T, representando um sorriso universal. Confeccionado em ouro amarelo 18K, o design limpo e curvo é perfeito para ser usado sozinho ou em camadas. Uma peça que irradia otimismo e sofisticação discreta.',
+    price: 1250,
+    originalPrice: 1400,
+    discount: 10,
+    category: 'Joias e acessórios',
+    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800',
+    rating: 4.6,
+    stock: 15,
+    featured: false
   }
 ];
-
-// Generate more products to reach 30 with better images
-const categories = Object.keys(CATEGORY_IMAGES);
-for (let i = 7; i <= 30; i++) {
-  const category = categories[Math.floor(Math.random() * categories.length)];
-  const categoryImages = CATEGORY_IMAGES[category];
-  const categoryNames = PRODUCT_NAMES[category];
-  
-  const randomImage = categoryImages[Math.floor(Math.random() * categoryImages.length)];
-  const randomName = categoryNames[Math.floor(Math.random() * categoryNames.length)];
-
-  MOCK_PRODUCTS.push({
-    id: i.toString(),
-    name: `${randomName} Edition ${i}`,
-    description: `Uma peça exclusiva da nossa coleção de ${category.toLowerCase()}, selecionada para os gostos mais refinados do mundo.`,
-    price: Math.floor(Math.random() * 15000) + 1000,
-    originalPrice: Math.floor(Math.random() * 20000) + 2000,
-    discount: Math.floor(Math.random() * 25) + 5,
-    category: category,
-    image: randomImage,
-    rating: 4.2 + (Math.random() * 0.8),
-    stock: Math.floor(Math.random() * 15) + 1,
-    featured: Math.random() > 0.8
-  });
-}
