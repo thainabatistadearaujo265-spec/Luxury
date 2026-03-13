@@ -41,7 +41,10 @@ const Hero: React.FC = () => {
           <button className="px-10 py-4 bg-amber-500 text-black font-bold uppercase tracking-widest hover:bg-amber-400 transition-all rounded-sm">
             Ver Coleção
           </button>
-          <button className="px-10 py-4 border border-white/30 text-white font-bold uppercase tracking-widest hover:bg-white/10 transition-all rounded-sm">
+          <button 
+            onClick={() => document.getElementById('sobre')?.scrollIntoView({ behavior: 'smooth' })}
+            className="px-10 py-4 border border-white/30 text-white font-bold uppercase tracking-widest hover:bg-white/10 transition-all rounded-sm"
+          >
             Nossa História
           </button>
         </motion.div>

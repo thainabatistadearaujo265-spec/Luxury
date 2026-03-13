@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProductCard from './components/ProductCard';
+import About from './components/About';
 import CartDrawer from './components/CartDrawer';
 import AdminPanel from './components/AdminPanel';
 import Footer from './components/Footer';
@@ -87,6 +88,8 @@ const App: React.FC = () => {
               ))}
             </div>
           </section>
+
+          <About />
 
           <section className="py-24 bg-zinc-950 border-y border-white/5">
             <div className="max-w-7xl mx-auto px-6 text-center">
